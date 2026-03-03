@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Mission 🌸</title>
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align:center;
+    background: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946') no-repeat center center fixed;
+    background-size: cover;
+    color:white;
+}
+
+.overlay{
+    background: rgba(0,0,0,0.6);
+    min-height:100vh;
+    padding:40px;
+    position:relative;
+}
+
+.screen{ display:none; }
+.active{ display:block; animation:fade 1s; }
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    margin:15px;
+    font-size:16px;
+    cursor:pointer;
+    background:#ff69b4;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff1493;
+}
+
+input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    width:250px;
+    text-align:center;
+}
+
+.catDecor{
+    width:120px;
+    margin:10px;
+}
+
+h1,h2,h3{ text-shadow:2px 2px 5px black; }
+
+/* ==================== Reward Stage Styles ==================== */
+.catReward{
+    width: 80%;           
+    max-width: 300px;     
+    height: auto;         
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    margin: 20px auto;    
+    display: block;
+}
+
+.rewardText{
+    margin-top: 10px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.shayari{
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-weight: bold;
+    text-align: right;
+    max-width: 90%;
+    font-size: 0.9rem;
+}
+
+@media(max-width: 500px){
+    .catReward{
+        width: 90%;
+    }
+    .rewardText{
+        font-size: 1rem;
+    }
+    .shayari{
+        font-size: 0.8rem;
+        bottom: 15px;
+        right: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay">
+
+<img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="catDecor">
+
+<!-- Stage 1 -->
+<div id="stage1" class="screen active">
+    <h1>First Question 💭</h1>
+    <h2>What is my favourite number?</h2>
+    <input type="number" id="favNumber">
+    <br>
+    <button onclick="checkNumber()">Submit</button>
+    <p id="numMsg"></p>
+</div>
+
+<!-- Stage 2 -->
+<div id="stage2" class="screen">
+    <h2>Answer these honestly:</h2>
+
+    <h3>The person who remains always busy:</h3>
+    <input type="text" id="busyPerson"><br>
+
+    <h3>The person who don’t want to talk to me:</h3>
+    <input type="text" id="dontTalk"><br>
+
+    <button onclick="goToAskStage()">Next</button>
+</div>
+
+<!-- Stage 3 -->
+<div id="stage3" class="screen">
+    <h2>What do you want to ask me?</h2>
+    <h3>Don’t lie. Tell the truth.</h3>
+    <input type="text" id="herQuestion"><br>
+    <button onclick="notifyQuestion()">Submit</button>
+    <p id="notifyMsg"></p>
+</div>
+
+<!-- Stage 4 -->
+<div id="stage4" class="screen">
+    <h2>Guess the best three names I like to call you 💖</h2>
+    <input type="text" id="name1" placeholder="First name"><br>
+    <input type="text" id="name2" placeholder="Second name"><br>
+    <input type="text" id="name3" placeholder="Third name"><br>
+    <button onclick="checkNames()">Submit</button>
+    <p id="nameMsg"></p>
+</div>
+
+<!-- Stage 5 -->
+<div id="stage5" class="screen">
+    <h1>🎁 Final Stage 🎁</h1>
+    <button onclick="showReward()">Claim Your Reward</button>
+</div>
+
+<!-- Reward Stage -->
+<div id="reward" class="screen">
+
+    <h1>🎁 Final Surprise 🎁</h1>
+
+    <!-- Responsive Cat Image -->
+    <img src="cat.jpg" class="catReward">
+
+    <!-- Reward line directly under image -->
+    <h2 class="rewardText">
+        Here’s your reward Tubaaa ji 💕
+    </h2>
+
+    <!-- Shayari bottom-right -->
+    <div class="shayari">
+        Pasand jitni gehri hoti hai,<br>
+        takleef bhi utni zyaada hoti hai 💖
+        <br>— by hussain
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function switchStage(id){
+    let screens=document.getElementsByClassName("screen");
+    for(let i=0;i<screens.length;i++){
+        screens[i].classList.remove("active");
+    }
+    document.getElementById(id).classList.add("active");
+}
+
+function checkNumber(){
+    let num=document.getElementById("favNumber").value;
+    if(num==3){
+        switchStage("stage2");
+    }else{
+        document.getElementById("numMsg").innerText="Wrong answer.";
+    }
+}
+
+function goToAskStage(){
+    let busy=document.getElementById("busyPerson").value.toLowerCase().trim();
+    let dont=document.getElementById("dontTalk").value.toLowerCase().trim();
+
+    if(busy==="tuba" && dont==="tuba"){
+        switchStage("stage3");
+    } else {
+        alert("Wrong answers 👀 Try again.");
+    }
+}
+
+function notifyQuestion(){
+    let q=document.getElementById("herQuestion").value;
+    if(q==""){
+        alert("Write something!");
+        return;
+    }
+    alert("She asked: " + q);
+    document.getElementById("notifyMsg").innerText="Question submitted successfully.";
+    setTimeout(()=>switchStage("stage4"),1000);
+}
+
+function checkNames(){
+    let names = [
+        document.getElementById("name1").value.toLowerCase().trim(),
+        document.getElementById("name2").value.toLowerCase().trim(),
+        document.getElementById("name3").value.toLowerCase().trim()
+    ];
+
+    let correct = ["chudail", "dain", "cutie"];
+    let isCorrect = correct.every(name => names.includes(name));
+
+    if(isCorrect){
+        switchStage("stage5");
+    } else {
+        document.getElementById("nameMsg").innerText="Wrong names. Try again.";
+    }
+}
+
+function showReward(){
+    switchStage("reward");
+}
+</script>
+
+</body>
+</html>
